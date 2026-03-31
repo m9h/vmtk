@@ -1,0 +1,65 @@
+[build-system]
+requires = [
+    "scikit-build-core>=0.10",
+    "vtk>=9.2",
+]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "vmtk"
+version = "1.5.1"
+description = "Vascular Modeling Toolkit — vessel segmentation, centerlines, and CFD preprocessing"
+readme = "README.md"
+license = {text = "BSD-3-Clause"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Luca Antiga"},
+    {name = "David Steinman"},
+    {name = "VMTK contributors"},
+]
+keywords = ["vascular", "modeling", "segmentation", "centerlines", "CFD", "medical-imaging"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C++",
+]
+dependencies = [
+    "vtk>=9.2",
+    "numpy>=1.20",
+]
+
+[project.optional-dependencies]
+itk = ["itk>=5.3"]
+all = ["itk>=5.3", "nibabel>=5.0"]
+
+[project.urls]
+Homepage = "https://github.com/vmtk/vmtk"
+Documentation = "http://www.vmtk.org"
+Repository = "https://github.com/m9h/vmtk"
+Issues = "https://github.com/vmtk/vmtk/issues"
+
+[project.scripts]
+vmtk = "vmtk.vmtk:main"
+
+[tool.scikit-build]
+cmake.version = ">=3.20"
+cmake.build-type = "Release"
+cmake.args = [
+    "-DVMTK_USE_SUPERBUILD=OFF",
+    "-DVTK_VMTK_WRAP_PYTHON=ON",
+    "-DVMTK_BUILD_TESTING=OFF",
+    "-DVMTK_USE_VTK9=ON",
+]
+wheel.packages = ["vmtk", "vmtkScripts", "PypeS"]
+install.strip = true
+
+[tool.scikit-build.cmake.define]
+VMTK_USE_SUPERBUILD = "OFF"
+VTK_VMTK_WRAP_PYTHON = "ON"
+VMTK_BUILD_TESTING = "OFF"
+BUILD_VMTK_DOCUMENTATION = "OFF"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
